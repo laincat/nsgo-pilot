@@ -19,7 +19,7 @@ Swift 直连播放器目前接收播放 URL 和声明的请求头。需要源分
 
 ## Core 本地联调
 
-`go.mod` 临时从同级目录 `../VeneraCat Core` 读取共享宿主。发布时先推送 Core，再移除本地 replace，并更新依赖到已发布提交的 Go 伪版本。
+`go.mod` 固定到 Core 已发布提交的 Go 伪版本，CI 直接拉取。本地联调可临时加 `replace github.com/laincat/veneracat-core => "../VeneraCat Core"`；推送前先推送 Core，删除该 replace，并把依赖更新到新发布提交的伪版本。
 
 ## 离线媒体夹具
 

@@ -19,7 +19,7 @@ Swift's native player currently receives the playback URL and declared request h
 
 ## Local Core integration
 
-The temporary replace in `go.mod` reads the shared host from the sibling `../VeneraCat Core` checkout. Before publishing the pilot, push Core first, drop the local replace and update to the Go pseudo-version of the published revision.
+`go.mod` pins Core to the Go pseudo-version of a published revision, which CI fetches directly. For local integration, temporarily add `replace github.com/laincat/veneracat-core => "../VeneraCat Core"`; before pushing, push Core first, drop that replace and update to the pseudo-version of the newly published revision.
 
 ## Offline media fixture
 

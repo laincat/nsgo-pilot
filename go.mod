@@ -3,13 +3,14 @@ module github.com/laincat/nsgo-pilot
 go 1.27.4
 
 require (
-	github.com/laincat/veneracat-core v0.0.0-20261123100355-927ec7fc3307
-	github.com/nsgo-dev/nsgo v0.3.0
-	github.com/nsgo-dev/nsgo-icons-kubai v0.0.0-20261112151732-a504944bd2a7
+	github.com/laincat/veneracat-core v0.0.0-20261130004257-b4f5847f049a
+	github.com/nsgo-dev/nsgo v0.4.0
+	github.com/nsgo-dev/nsgo-icons-kubai v0.1.0
 	golang.org/x/image v0.48.0
 )
 
 require (
+	cloud.google.com/go/compute/metadata v0.10.0 // indirect
 	github.com/MoeForge/moego v0.1.0-alpha.5 // indirect
 	github.com/MoeForge/moejs v0.1.1 // indirect
 	github.com/andybalholm/brotli v1.3.0 // indirect
@@ -34,12 +35,13 @@ require (
 	github.com/nsgo-dev/goja v0.1.0-nsgo.2.0.20261122032045-fee2b34506fc // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/segmentio/encoding v0.5.4 // indirect
-	github.com/sergi/go-diff v1.1.0 // indirect
+	github.com/sergi/go-diff v1.4.5 // indirect
 	github.com/xyproto/randomstring v1.2.0 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	github.com/yuin/goldmark v1.8.7 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
@@ -52,6 +54,3 @@ require (
 )
 
 tool github.com/nsgo-dev/nsgo/cmd/nsgo
-
-// Local Wave 2A integration. Drop after Core is published and the require is updated.
-replace github.com/laincat/veneracat-core => "../VeneraCat Core"
