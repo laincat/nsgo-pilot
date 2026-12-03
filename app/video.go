@@ -14,9 +14,9 @@ import (
 	"github.com/nsgo-dev/nsgo/ui"
 )
 
-// PlayerComponent is the native component the iOS host registers for
-// AetherEngine. Its props are url, format, headers (name to value) and title;
-// it emits "state" with a string and "error" with a message.
+// PlayerComponent names the iOS AetherEngine component. Go sends url, format,
+// headers and title; iOS loads only url and headers. It emits state (string),
+// error (message) and progress (seconds). The probe uses progress to confirm playback.
 const PlayerComponent = "aether.player"
 
 func isVideo(r plugin.Record) bool {

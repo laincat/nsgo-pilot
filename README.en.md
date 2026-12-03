@@ -6,7 +6,7 @@ The shortest path through VeneraCat Core on [NSGo](https://nsgo.dev/), on its ow
 
 - Go uses Core's optional `gohost` for comic and video sources. The regular profile stays under the app data directory at `core/`. The source API level is `1.6.3`.
 - Browser login uses NSGo's native WebView and reads HttpOnly cookies from its native cookie store. The pilot waits for cookies, saves them together in the source partition and then calls `onLoginSuccess`.
-- The iOS host registers AetherEngine as `aether.player` in the dynamic `PlayerEngineKit` framework. NSGo's native tab bar uses Liquid Glass with icons from nsgo-icons-kubai.
+- The iOS host registers AetherEngine as `aether.player` in the dynamic `PlayerEngineKit` framework. Go sends `url`, `format`, `headers` and `title`; iOS reads only `url` and `headers`. The component emits `state`, `error` and `progress` (seconds); the probe uses `progress` to confirm playback. NSGo's native tab bar uses Liquid Glass with icons from nsgo-icons-kubai.
 
 ## Running
 

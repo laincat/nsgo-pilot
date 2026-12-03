@@ -6,7 +6,7 @@
 
 - Go 端通过 Core 的 `gohost` 装配漫画源和视频源，普通资料仍使用应用资料目录下的 `core/`。源 API 级别为 `1.6.3`。
 - 网页登录由 NSGo 的原生 WebView 提供。试点从原生 Cookie 存储读取 HttpOnly Cookie，等待 Cookie 到齐，汇总写入源分区后执行 `onLoginSuccess`。
-- iOS 外壳把 AetherEngine 注册为 `aether.player`，使用独立的 `PlayerEngineKit` 动态框架。NSGo 原生标签栏使用 Liquid Glass，图标来自 nsgo-icons-kubai。
+- iOS 外壳把 AetherEngine 注册为 `aether.player`，使用独立的 `PlayerEngineKit` 动态框架。Go 传入 `url`、`format`、`headers` 和 `title`，iOS 只读取 `url` 和 `headers`。组件报告 `state`、`error` 和 `progress`（秒）；探针用 `progress` 确认已起播。NSGo 原生标签栏使用 Liquid Glass，图标来自 nsgo-icons-kubai。
 
 ## 运行
 
