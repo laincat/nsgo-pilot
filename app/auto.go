@@ -28,7 +28,12 @@ func autopilot(ctx context.Context, cx *core.Scope, a *App, nav interface {
 	step := func(what string, next route, result <-chan error) bool {
 		log.Printf("pilot: step %s", what)
 		cx.Post(func() { nav.PopToRoot(); nav.Push(next) })
-		timer := time.NewTimer(45 * time.Second)
+		timeout := 45 * time.Second
+		if what == "login" && runtime.GOOS == "ios" {
+			// The first WKWebView starts a separate process on a cold simulator.
+			timeout = 90 * time.Second
+		}
+		timer := time.NewTimer(timeout)
 		defer timer.Stop()
 		select {
 		case <-ctx.Done():
