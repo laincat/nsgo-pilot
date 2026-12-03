@@ -8,6 +8,8 @@ jobs:
   simulator:
     # AetherEngine builds with Xcode 27, GitHub's xcode-27 image.
     runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -16,6 +18,7 @@ jobs:
           go-version: stable
       - name: Build the app as an iOS framework
         run: |
+          xcodebuild -version
           go tool nsgo build -embed -target ios . > nsgo-build.log 2>&1 || { tail -40 nsgo-build.log; exit 1; }
           fw=$(find . -name NsgoPilot.xcframework -type d -not -path './ios/*' | head -1)
           res=$(find . -name NsgoPilotResources -type d -not -path './ios/*' | head -1)
